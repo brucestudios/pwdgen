@@ -4,68 +4,71 @@ A simple, secure password generator written in Python.
 
 ## Features
 
-- Generate cryptographically secure random passwords
-- Customizable length and character sets
-- Option to exclude ambiguous characters
-- Command-line interface for easy use
-- No dependencies beyond Python standard library
+- Generate strong random passwords
+- Customizable length
+- Option to include/exclude uppercase, lowercase, digits, and symbols
+- Cryptographically secure using `secrets` module
+- Command-line interface
 
 ## Installation
 
-```bash
-git clone https://github.com/brucestudios/pwdgen.git
-cd pwdgen
-```
+No installation required. Just download the `password_generator.py` file and run it with Python 3.
 
 ## Usage
 
 ```bash
-# Generate a password of default length (16)
-python pwdgen.py
-
-# Generate a password of specific length
-python pwdgen.py -l 32
-
-# Exclude ambiguous characters (0, O, 1, l, I)
-python pwdgen.py --no-ambiguous
-
-# Include only letters and numbers
-python pwdgen.py --letters-only
-
-# Include special characters
-python pwdgen.py --special
+python3 password_generator.py [options]
 ```
 
-## Options
+### Options
 
-- `-l, --length`: Password length (default: 16)
-- `--no-ambiguous`: Exclude ambiguous characters
-- `--letters-only`: Generate only letters (both cases)
-- `--numbers-only`: Generate only numbers
-- `--special`: Include special characters
-- `--help`: Show help message
+- `-l, --length LENGTH`   Length of the password (default: 16)
+- `--no-upper`            Exclude uppercase letters
+- `--no-lower`            Exclude lowercase letters
+- `--no-digits`           Exclude digits
+- `--no-symbols`          Exclude symbols
 
-## Example Outputs
+### Examples
 
+Generate a 16-character password (default):
+```bash
+python3 password_generator.py
 ```
-$ python pwdgen.py
-xK9#mP2$qW8@nL5*
 
-$ python pwdgen.py -l 20 --no-ambiguous
-Tr8gH2bV9qW3eR5tY7uI
+Generate a 20-character password without symbols:
+```bash
+python3 password_generator.py -l 20 --no-symbols
+```
 
-$ python pwdgen.py --special --length 12
-!aB3#dF9$hJk%
+Generate a 12-character password with only letters and digits:
+```bash
+python3 password_generator.py -l 12 --no-symbols
 ```
 
 ## Security
 
-This password generator uses Python's `secrets` module, which is designed for cryptographic purposes. The random numbers generated are suitable for managing data such as passwords, account authentication, security tokens, and related secrets.
+This password generator uses the `secrets` module, which is designed for cryptographic security. The random numbers generated are suitable for managing data such as passwords, account authentication, and related secrets.
 
 ## License
 
-MIT
+MIT License
 
-## Author
+Copyright (c) 2026 brucestudios
 
-brucestudios
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
